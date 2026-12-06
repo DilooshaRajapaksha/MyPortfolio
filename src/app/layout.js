@@ -16,6 +16,7 @@ export const metadata = {
   description,
   keywords: [
     'Diloosha Rajapaksha',
+    'Diloosha',
     'Diloosha Rajapaksha portfolio',
     'Computer Science undergraduate',
     'SLIIT',
@@ -37,6 +38,7 @@ export const metadata = {
     description,
   },
   robots: { index: true, follow: true },
+  verification: { google: 'zLtjS2jEuPDumoTv67k3Z95J0lOorVG6o2iGEOQtCYo' },
 };
 
 // tells Google who this page is about
