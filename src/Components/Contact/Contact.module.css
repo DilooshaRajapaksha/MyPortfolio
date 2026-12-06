@@ -1,0 +1,66 @@
+.email {
+  display: inline-block;
+  margin-top: 36px;
+  font-family: var(--font-head);
+  font-size: clamp(22px, 4.2vw, 40px);
+  font-weight: 500;
+  text-decoration: none;
+  word-break: break-all;
+  border-bottom: 2px solid var(--accent);
+  padding-bottom: 4px;
+  transition: color 0.2s ease;
+}
+
+.email:hover {
+  color: var(--accent);
+}
+
+.links {
+  list-style: none;
+  margin-top: 64px;
+  border-top: 1px solid var(--line);
+}
+
+.links li {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  gap: 16px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line);
+  align-items: baseline;
+}
+
+.links span {
+  font-family: var(--font-code);
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.links a {
+  text-decoration: none;
+  font-size: 17px;
+  transition: color 0.2s ease;
+}
+
+.links a:hover {
+  color: var(--accent);
+}
+
+.footer {
+  margin-top: 90px;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+@media (max-width: 600px) {
+  .links li {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+}
