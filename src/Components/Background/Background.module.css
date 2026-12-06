@@ -1,0 +1,129 @@
+.bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.dots {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.09) 1px, transparent 1px);
+  background-size: 30px 30px;
+  mask-image: radial-gradient(ellipse at center, black 25%, transparent 80%);
+  -webkit-mask-image: radial-gradient(ellipse at center, black 25%, transparent 80%);
+}
+
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(100px);
+  animation: drift 24s ease-in-out infinite;
+}
+
+.blue {
+  width: 520px;
+  height: 520px;
+  background: var(--accent);
+  opacity: 0.22;
+  top: -10%;
+  left: -8%;
+}
+
+.indigo {
+  width: 480px;
+  height: 480px;
+  background: var(--indigo);
+  opacity: 0.22;
+  top: 28%;
+  right: -10%;
+  animation-duration: 30s;
+  animation-delay: -9s;
+}
+
+.coral {
+  width: 420px;
+  height: 420px;
+  background: var(--coral);
+  opacity: 0.14;
+  bottom: -14%;
+  left: 28%;
+  animation-duration: 28s;
+  animation-delay: -15s;
+}
+
+.green {
+  width: 360px;
+  height: 360px;
+  background: var(--emerald);
+  opacity: 0.12;
+  top: 62%;
+  left: -8%;
+  animation-duration: 34s;
+  animation-delay: -4s;
+}
+
+@keyframes drift {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+  33% {
+    transform: translate(70px, -50px) scale(1.12);
+  }
+  66% {
+    transform: translate(-50px, 60px) scale(0.94);
+  }
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+}
+
+.symbol {
+  position: absolute;
+  bottom: -60px;
+  font-family: var(--font-code);
+  color: var(--accent);
+  opacity: 0;
+  animation: rise linear infinite;
+}
+
+@keyframes rise {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.2;
+  }
+  90% {
+    opacity: 0.2;
+  }
+  100% {
+    transform: translateY(-115vh) rotate(25deg);
+    opacity: 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .blob {
+    filter: blur(70px);
+  }
+
+  .blue,
+  .indigo {
+    width: 320px;
+    height: 320px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .blob,
+  .symbol {
+    animation: none;
+  }
+
+  .symbol {
+    display: none;
+  }
+}
